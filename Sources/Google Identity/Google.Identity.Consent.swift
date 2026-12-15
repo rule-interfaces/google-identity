@@ -2,6 +2,7 @@ import Coder_Macros
 public import Form
 public import Form_Macros
 public import IETF_RFC_3986
+public import IETF_RFC_7636
 
 extension Google.Identity {
     @Form(keys: .snake)
@@ -16,6 +17,10 @@ extension Google.Identity {
         public var prompt: String
         public var includeGrantedScopes: Bool
         public var state: String
+        @Named("code_challenge")
+        public var challenge: String?
+        @Named("code_challenge_method")
+        public var method: String?
 
         public init(
             clientId: String,
@@ -25,7 +30,9 @@ extension Google.Identity {
             access: String,
             prompt: String,
             includeGrantedScopes: Bool,
-            state: String
+            state: String,
+            challenge: String? = nil,
+            method: String? = nil
         ) {
             self.clientId = clientId
             self.redirectUri = redirectUri
@@ -35,6 +42,8 @@ extension Google.Identity {
             self.prompt = prompt
             self.includeGrantedScopes = includeGrantedScopes
             self.state = state
+            self.challenge = challenge
+            self.method = method
         }
     }
 }
@@ -46,7 +55,8 @@ extension Google.Identity.Consent {
         state: String,
         scope: String = Google.Identity.scope,
         access: Access = .online,
-        prompt: Prompt = .selectAccount
+        prompt: Prompt = .selectAccount,
+        challenge: IETF.RFC.`7636`.Code.Challenge? = nil
     ) {
         self.init(
             clientId: credential.id,
@@ -56,7 +66,9 @@ extension Google.Identity.Consent {
             access: access.rawValue,
             prompt: prompt.rawValue,
             includeGrantedScopes: false,
-            state: state
+            state: state,
+            challenge: challenge?.description,
+            method: challenge?.method.description
         )
     }
 

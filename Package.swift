@@ -36,6 +36,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-7636", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/openid-connect-core", branch: "main"),
@@ -64,6 +65,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
+                .product(name: "IETF RFC 7636", package: "ietf-rfc-7636"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "OpenID Connect Core", package: "openid-connect-core"),
@@ -97,6 +99,7 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750"),
+                .product(name: "IETF RFC 7636", package: "ietf-rfc-7636"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "OpenID Connect Core", package: "openid-connect-core"),
             ]

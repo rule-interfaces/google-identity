@@ -6,6 +6,7 @@ import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_3986
 import IETF_RFC_6750
+import IETF_RFC_7636
 import IETF_RFC_9110
 import OpenID_Connect_Core
 import Testing
@@ -57,6 +58,25 @@ extension `Google.Identity.API Tests` {
                 + "&scope=openid+email+profile&access_type=online&prompt=select_account"
                 + "&include_granted_scopes=false&state=s+1"
         )
+    }
+
+    @Test
+    func `a login with PKCE carries the challenge in the consent and the verifier in the grant`() throws {
+        let verifier = try IETF.RFC.`7636`.Code.Verifier("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk")
+        let consent = Google.Identity.Consent(
+            .invented,
+            redirect: IETF.RFC.`3986`.URI(unchecked: "https://site.example/back"),
+            state: "s",
+            challenge: IETF.RFC.`7636`.Code.Challenge(verifier: verifier)
+        )
+        let call = Google.Identity.API.Call.tokens(
+            .create(.code("c", redirect: IETF.RFC.`3986`.URI(unchecked: "https://site.example/back"), credential: .invented, verifier: verifier))
+        )
+        let request = try Google.Identity.API.router.request(for: call)
+
+        #expect(try consent.address.value.hasSuffix("&state=s&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256"))
+        #expect(text(request.content).hasSuffix("&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"))
+        #expect(try Google.Identity.API.Laws.reads(call))
     }
 
     @Test
