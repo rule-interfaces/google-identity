@@ -1,0 +1,2 @@
+description: Log people in with Google over an HTTP client: the consent address, the token exchange, and the signed-in user's OpenID Connect claims from Google's userinfo endpoint.
+class: composition

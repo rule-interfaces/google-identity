@@ -1,0 +1,45 @@
+import Coder_Macros
+public import Form
+public import Form_Macros
+public import IETF_RFC_3986
+
+extension Google.Identity.Token {
+    @Form(keys: .snake)
+    @frozen public struct Grant: Form.Coded, Sendable, Hashable {
+        @Named("grant_type")
+        public var kind: Kind
+        public var code: String?
+        public var redirectUri: IETF.RFC.`3986`.URI?
+        public var refreshToken: String?
+        @Named("client_id")
+        public var client: String
+        @Named("client_secret")
+        public var secret: String
+
+        public init(
+            kind: Kind,
+            code: String?,
+            redirectUri: IETF.RFC.`3986`.URI?,
+            refreshToken: String?,
+            client: String,
+            secret: String
+        ) {
+            self.kind = kind
+            self.code = code
+            self.redirectUri = redirectUri
+            self.refreshToken = refreshToken
+            self.client = client
+            self.secret = secret
+        }
+    }
+}
+
+extension Google.Identity.Token.Grant {
+    public static func code(_ code: String, redirect: IETF.RFC.`3986`.URI, credential: Google.Identity.Credential) -> Self {
+        Self(kind: .code, code: code, redirectUri: redirect, refreshToken: nil, client: credential.id, secret: credential.secret)
+    }
+
+    public static func refresh(_ token: String, credential: Google.Identity.Credential) -> Self {
+        Self(kind: .refresh, code: nil, redirectUri: nil, refreshToken: token, client: credential.id, secret: credential.secret)
+    }
+}
