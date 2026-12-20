@@ -85,9 +85,9 @@ extension `Google.Identity.API Tests` {
         let claims = try Google.Identity.Claims().parse(&response)
 
         #expect(claims.subject.text == "1077")
-        #expect(claims.verifiedEmail?.address == "ada@example.org")
+        #expect(claims.email.confirmed?.address == "ada@example.org")
         var refused = Self.response(.ok, #"{"sub":"1077","email":"ada@example.org","email_verified":"false"}"#)
-        #expect(try Google.Identity.Claims().parse(&refused).verifiedEmail == nil)
+        #expect(try Google.Identity.Claims().parse(&refused).email.confirmed == nil)
     }
 
     @Test
