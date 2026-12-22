@@ -7,7 +7,7 @@ public import IETF_RFC_9110
 public import OpenID_Connect_Core
 
 extension Google.Identity {
-    @frozen public struct Claims: Sendable {
+    @frozen public struct Claims {
         public init() {}
     }
 }
@@ -54,3 +54,6 @@ extension Google.Identity.Claims: Coding {
         buffer.content = output.encoded().map(Byte.init(bitPattern:))
     }
 }
+
+extension Google.Identity.Claims: Swift.Equatable {}
+extension Google.Identity.Claims: Swift.Hashable {}

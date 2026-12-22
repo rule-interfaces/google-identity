@@ -1,5 +1,5 @@
 extension Google.Identity {
-    @frozen public struct Error: Hashable, Sendable {
+    @frozen public struct Error: Hashable {
         public var reason: String
         public var message: String
 

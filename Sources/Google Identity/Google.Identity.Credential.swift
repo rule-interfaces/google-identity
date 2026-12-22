@@ -1,5 +1,5 @@
 extension Google.Identity {
-    @frozen public struct Credential: Sendable, Hashable {
+    @frozen public struct Credential: Hashable {
         public let id: String
         public let secret: String
 

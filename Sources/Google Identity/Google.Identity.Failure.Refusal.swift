@@ -6,7 +6,7 @@ import IETF_RFC_8259
 public import IETF_RFC_9110
 
 extension Google.Identity.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
@@ -67,3 +67,6 @@ extension Google.Identity.Failure.Refusal: Coding {
         buffer.content = text.map(Byte.init(bitPattern:))
     }
 }
+
+extension Google.Identity.Failure.Refusal: Swift.Equatable {}
+extension Google.Identity.Failure.Refusal: Swift.Hashable {}

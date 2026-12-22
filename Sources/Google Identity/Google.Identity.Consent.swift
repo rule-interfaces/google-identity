@@ -6,7 +6,7 @@ public import IETF_RFC_7636
 
 extension Google.Identity {
     @Form(keys: .snake)
-    @frozen public struct Consent: Form.Coded, Sendable, Hashable {
+    @frozen public struct Consent: Form.Coded, Hashable {
         public var clientId: String
         public var redirectUri: IETF.RFC.`3986`.URI
         @Named("response_type")

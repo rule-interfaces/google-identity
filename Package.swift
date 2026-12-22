@@ -90,9 +90,11 @@ let package = Package(
             name: "Google Identity Tests",
             dependencies: [
                 .target(name: "Google Identity"),
+                .target(name: "Google Identity HTTP Client"),
                 .target(name: "Google Identity Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),

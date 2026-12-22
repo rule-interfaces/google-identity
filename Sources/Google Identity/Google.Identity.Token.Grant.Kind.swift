@@ -1,7 +1,7 @@
 public import Form
 
 extension Google.Identity.Token.Grant {
-    @frozen public enum Kind: String, Sendable, Hashable {
+    @frozen public enum Kind: String, Hashable {
         case code = "authorization_code"
         case refresh = "refresh_token"
     }

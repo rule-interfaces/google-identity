@@ -6,7 +6,7 @@ public import IETF_RFC_7636
 
 extension Google.Identity.Token {
     @Form(keys: .snake)
-    @frozen public struct Grant: Form.Coded, Sendable, Hashable {
+    @frozen public struct Grant: Form.Coded, Hashable {
         @Named("grant_type")
         public var kind: Kind
         public var code: String?

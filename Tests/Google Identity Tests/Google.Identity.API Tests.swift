@@ -108,3 +108,55 @@ extension `Google.Identity.API Tests` {
         )
     }
 }
+
+extension `Google.Identity.API Tests` {
+    @Test
+    func `a failure to reach or to read Google names which it was`() {
+        #expect(Google.Identity.Failure.unreachable(HTTP.Router.Error.mismatch) == .unreachable)
+        #expect(Google.Identity.Failure.unreadable(.malformed) == .unreadable)
+    }
+
+    @Test
+    func `a refusal without its words reads as empty words`() throws {
+        var oauth = Self.response(.badRequest, #"{"error":"invalid_grant"}"#)
+        var api = Self.response(.unauthorized, #"{"error":{}}"#)
+
+        #expect(try Google.Identity.Failure.refusal.parse(&oauth) == .refused(.init(reason: "invalid_grant"), .badRequest))
+        #expect(try Google.Identity.Failure.refusal.parse(&api) == .refused(.init(reason: ""), .unauthorized))
+        var server = Self.response(.serviceUnavailable, #"{"error":{"message":"later"}}"#)
+        #expect(try Google.Identity.Failure.refusal.parse(&server) == .refused(.init(reason: "", message: "later"), .serviceUnavailable))
+    }
+
+    @Test
+    func `an API refusal reads back from the response it writes`() throws {
+        let refused = Google.Identity.Failure.refused(.init(reason: "authError", message: "Invalid Credentials"), .unauthorized)
+        var written = HTTP.Router.Response(status: .ok, headers: [], content: nil)
+        try Google.Identity.Failure.refusal.serialize(refused, into: &written)
+
+        #expect(written.status == .unauthorized)
+        #expect(try Google.Identity.Failure.refusal.parse(&written) == refused)
+        #expect(throws: HTTP.Router.Error.unprintable) {
+            try Google.Identity.Failure.refusal.serialize(.unreachable, into: &written)
+        }
+    }
+
+    @Test
+    func `a token gives its access as a bearer, when it can be one`() {
+        #expect(Google.Identity.Token(access: "at-1").bearer?.token == "at-1")
+        #expect(Google.Identity.Token(access: "not a bearer").bearer == nil)
+    }
+
+    @Test
+    func `the served userinfo answers with the claims`() async throws {
+        var source = Self.response(.ok, #"{"sub":"1077","email":"ada@example.org","email_verified":true}"#)
+        let claims = try Google.Identity.Claims().parse(&source)
+        let api = Google.Identity.API(
+            tokens: Google.Identity.Tokens(create: { _ throws(Google.Identity.Failure) in throw .unreachable }),
+            users: Google.Identity.Users(me: { _ throws(Google.Identity.Failure) in claims })
+        )
+        let call = Google.Identity.API.Call.users(.me(access: try IETF.RFC.`6750`.Bearer(token: "at-1")))
+        var response = await Google.Identity.API.served(api)(try Google.Identity.API.router.request(for: call))
+
+        #expect(try Google.Identity.Claims().parse(&response) == claims)
+    }
+}
