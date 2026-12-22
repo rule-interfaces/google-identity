@@ -55,7 +55,6 @@ let package = Package(
                 .product(name: "HTTP Router Reply", package: "http-router"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
-                .product(name: "JSON IETF RFC 3986", package: "json"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
                 .product(name: "Form IETF RFC 3986", package: "form"),
@@ -77,7 +76,6 @@ let package = Package(
                 .target(name: "Google Identity"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
             ]
