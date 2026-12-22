@@ -53,7 +53,7 @@ extension Google.Identity.Token.Grant {
             refreshToken: nil,
             client: credential.id,
             secret: credential.secret,
-            verifier: verifier?.description
+            verifier: verifier?.parameters.first?.value
         )
     }
 
