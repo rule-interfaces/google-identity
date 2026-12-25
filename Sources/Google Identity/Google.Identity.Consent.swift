@@ -3,9 +3,11 @@ public import Form
 public import Form_Macros
 public import IETF_RFC_3986
 public import IETF_RFC_7636
+import Product_Macro
 
 extension Google.Identity {
     @Form(keys: .snake)
+    @Memberwise
     @frozen public struct Consent: Form.Coded, Hashable {
         public var clientId: String
         public var redirectUri: IETF.RFC.`3986`.URI
@@ -18,33 +20,10 @@ extension Google.Identity {
         public var includeGrantedScopes: Bool
         public var state: String
         @Named("code_challenge")
-        public var challenge: String?
+        public var challenge: String? = nil
         @Named("code_challenge_method")
-        public var method: String?
+        public var method: String? = nil
 
-        public init(
-            clientId: String,
-            redirectUri: IETF.RFC.`3986`.URI,
-            response: String,
-            scope: String,
-            access: String,
-            prompt: String,
-            includeGrantedScopes: Bool,
-            state: String,
-            challenge: String? = nil,
-            method: String? = nil
-        ) {
-            self.clientId = clientId
-            self.redirectUri = redirectUri
-            self.response = response
-            self.scope = scope
-            self.access = access
-            self.prompt = prompt
-            self.includeGrantedScopes = includeGrantedScopes
-            self.state = state
-            self.challenge = challenge
-            self.method = method
-        }
     }
 }
 
