@@ -20,7 +20,7 @@ let package = Package(
         .trait(name: "HTTPClient", description: "Google Identity HTTP Client: Google's origins over http-client")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/google", branch: "main"),
+        .package(url: "https://github.com/rule-codes/google-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "Form", "JSON", "Either", "Bearer"]),
@@ -46,7 +46,7 @@ let package = Package(
         .target(
             name: "Google Identity",
             dependencies: [
-                .product(name: "Google", package: "google"),
+                .product(name: "Google", package: "google-publications"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
