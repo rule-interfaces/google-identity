@@ -5,5 +5,6 @@ extension Google.Identity {
         case refused(Google.Identity.Error, IETF.RFC.`9110`.Status)
         case unreachable
         case unreadable
+        case unsigned
     }
 }

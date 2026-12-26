@@ -11,17 +11,20 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-interfaces/google-identity", branch: "main")`
 - `.product(name: "Google Identity", package: "google-identity")`
 - `.product(name: "Google Identity HTTP Client", package: "google-identity")`
+- `.product(name: "Google Identity Service", package: "google-identity")`, which needs `traits: ["Service"]` on the `.package` line
 - `.product(name: "Google Identity Test Support", package: "google-identity")`
 
 ## Products
 
 - `Google Identity` (library)
 - `Google Identity HTTP Client` (library)
+- `Google Identity Service` (library)
 - `Google Identity Test Support` (library)
 
 ## Traits
 
 - `HTTPClient`
+- `Service`
 
 ## Platforms
 
@@ -56,6 +59,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Google.Identity.Failure.Refusal.Failure` (typealias)
 - `Google.Identity.Failure.Refusal.Input` (typealias)
 - `Google.Identity.Failure.Refusal.Output` (typealias)
+- `Google.Identity.Metadata` (struct)
+- `Google.Identity.Metadata.Interface` (protocol)
 - `Google.Identity.Token` (struct)
 - `Google.Identity.Token.Grant` (struct)
 - `Google.Identity.Token.Grant.Kind` (enum)
@@ -64,11 +69,22 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Google.Identity.Users` (struct)
 - `Google.Identity.Users.Interface` (protocol)
 
+### Google_Identity_Service
+
+- `Google.Identity.Service` (enum)
+- `Google.Identity.Service.Account` (struct)
+- `Google.Identity.Service.Account.Error` (enum)
+- `Google.Identity.Service.Session` (actor)
+
 ### Google_Identity_Test_Support
 
 - `Google.Identity.API.Laws` (enum)
 
 ## Operations
+
+### `Google.Identity.Metadata`
+
+- `token()`: `GET /computeMetadata/v1/instance/service-accounts/default/token`
 
 ### `Google.Identity.Tokens`
 
