@@ -12,9 +12,9 @@ extension Google.Identity {
         return reference.hasPrefix("/computeMetadata/") ? metadata : openid
     }
 
-    public static var oauth: IETF.RFC.`3986`.URI { IETF.RFC.`3986`.URI(unchecked: "https://oauth2.googleapis.com") }
+    public static let oauth = IETF.RFC.`3986`.URI(unchecked: "https://oauth2.googleapis.com")
 
-    static var metadata: IETF.RFC.`3986`.URI { IETF.RFC.`3986`.URI(unchecked: "http://metadata.google.internal") }
+    static let metadata = IETF.RFC.`3986`.URI(unchecked: "http://metadata.google.internal")
 
-    static var openid: IETF.RFC.`3986`.URI { IETF.RFC.`3986`.URI(unchecked: "https://openidconnect.googleapis.com") }
+    static let openid = IETF.RFC.`3986`.URI(unchecked: "https://openidconnect.googleapis.com")
 }
