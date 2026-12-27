@@ -1,7 +1,6 @@
 public import Google_Identity
 
 extension Google.Identity.API {
-    @frozen
     public enum Laws {}
 }
 
