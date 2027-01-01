@@ -51,7 +51,7 @@ extension Google.Identity.Claims: Coding {
         buffer.status = .ok
         buffer.headers.remove(.contentType)
         buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
-        buffer.content = output.encoded().map(Byte.init(bitPattern:))
+        buffer.content = output.encoded()
     }
 }
 

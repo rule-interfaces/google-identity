@@ -46,7 +46,7 @@ extension Google.Identity.Failure.Refusal: Coding {
 
     public func serialize(_ output: Google.Identity.Failure, into buffer: inout HTTP.Router.Response) throws(HTTP.Router.Error) {
         guard case .refused(let words, let status) = output else { throw .unprintable }
-        let text = IETF.RFC.`8259`.Encode.encode(
+        let text: [Byte] = IETF.RFC.`8259`.Encode.encode(
             .object(
                 .init([
                     (
@@ -64,7 +64,7 @@ extension Google.Identity.Failure.Refusal: Coding {
         buffer.status = status
         buffer.headers.remove(.contentType)
         buffer.headers.append(HTTP.Field(name: .contentType, value: .init(unchecked: "application/json")))
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
