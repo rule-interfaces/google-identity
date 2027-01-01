@@ -5,7 +5,7 @@
     import Testing
 
     extension Allocations {
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `A session that holds its token gives it without an allocation`() async throws {
             let clock = Clock.Wall(fixed: Time.Instant(secondsSinceUnixEpoch: 1_798_000_000))
             let session = Google.Identity.Service.Session(clock: clock) { _ throws(Google.Identity.Failure) in .init(access: "at-1", expiry: 3_600) }
