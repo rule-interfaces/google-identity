@@ -8,13 +8,14 @@ import IETF_RFC_3986
 import IETF_RFC_6750
 import IETF_RFC_7636
 import IETF_RFC_9110
+import Interface
 import OpenID_Connect_Core
 import Testing
 
 @Suite
 struct `Google.Identity.API Tests` {
     static func response(_ status: IETF.RFC.`9110`.Status, _ json: String) -> HTTP.Router.Response {
-        HTTP.Router.Response(status: status, headers: [], content: Array(json.utf8).map(Byte.init(bitPattern:)))
+        HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: json))
     }
 }
 
@@ -158,5 +159,30 @@ extension `Google.Identity.API Tests` {
         var response = await Google.Identity.API.served(api)(try Google.Identity.API.router.request(for: call))
 
         #expect(try Google.Identity.Claims().parse(&response) == claims)
+    }
+}
+
+extension `Google.Identity.API Tests` {
+    @Test
+    func `a call of each nested interface is read back by its own router`() throws {
+        let access = try IETF.RFC.`6750`.Bearer(token: "at-1")
+
+        #expect(try Google.Identity.Metadata.Laws.reads(.token()))
+        #expect(try Google.Identity.Tokens.Laws.reads(.create(.refresh("kept", credential: .invented))))
+        #expect(try Google.Identity.Users.Laws.reads(.me(access: access)))
+    }
+
+    @Test
+    func `the signed-in user read through the transport is what the implementation answers`() async throws {
+        var source = Self.response(.ok, #"{"sub":"1077","email":"ada@example.org","email_verified":true}"#)
+        let claims = try Google.Identity.Claims().parse(&source)
+        let api = Google.Identity.API(
+            tokens: Google.Identity.Tokens(create: { _ throws(Google.Identity.Failure) in throw .unreachable }),
+            users: Google.Identity.Users(me: { _ throws(Google.Identity.Failure) in claims })
+        )
+        let users = Interface.Path<Google.Identity.API, Google.Identity.API>.root.appending(Google.Identity.API.Structure.users.self)
+        let access = try IETF.RFC.`6750`.Bearer(token: "at-1")
+
+        #expect(await Google.Identity.API.Laws.answers(Google.Identity.Users.Me.self, .init(access: access), at: users, as: api))
     }
 }
