@@ -14,7 +14,7 @@
             let client = Google.Identity.client(
                 over: .answered { request in
                     let target = request.target.reference ?? ""
-                    return IETF.RFC.`9110`.Message.Response(status: .ok, content: Array(target.utf8).map(Byte.init(bitPattern:)))
+                    return IETF.RFC.`9110`.Message.Response(status: .ok, content: [Byte](bitPatterns: target.utf8))
                 }
             )
             func sent(_ target: String) async throws -> String {
